@@ -1,8 +1,11 @@
-fastapi
-uvicorn
-anthropic
-yt-dlp
-youtube-transcript-api
-requests
-python-multipart
-pydantic
+services:
+  - type: web
+    name: clipgenius-backend
+    env: python
+    buildCommand: "apt-get update && apt-get install -y ffmpeg && pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
