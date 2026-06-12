@@ -1,1 +1,8 @@
-
+fastapi
+uvicorn
+anthropic
+yt-dlp
+youtube-transcript-api
+requests
+python-multipart
+pydantic
